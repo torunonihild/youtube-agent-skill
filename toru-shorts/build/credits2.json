@@ -1,0 +1,26 @@
+{
+ "p_hook": {
+  "file": "Loch Ness - Urquhart Bay from Inverfarigaig - Scotland (3804558591).jpg",
+  "license": "CC BY 2.0",
+  "author": "Dave Conner from Inverness, Scotland",
+  "page": "https://commons.wikimedia.org/wiki/File:Loch_Ness_-_Urquhart_Bay_from_Inverfarigaig_-_Scotland_(3804558591).jpg"
+ },
+ "p_castle": {
+  "file": "Urquhart Castle on Loch Ness.jpg",
+  "license": "CC0",
+  "author": "BIG ALBERT",
+  "page": "https://commons.wikimedia.org/wiki/File:Urquhart_Castle_on_Loch_Ness.jpg"
+ },
+ "p_eel1": {
+  "file": "Two men in a rowing boat are attacked by a giant eel. Drawing by W. E. Wigfull",
+  "license": "Public Domain Mark",
+  "author": "Wellcome Collection V0049550",
+  "page": "https://wellcomecollection.org"
+ },
+ "p_eel2": {
+  "file": "A spotted eel. Coloured etching.",
+  "license": "Public Domain Mark",
+  "author": "Wellcome Collection V0022070",
+  "page": "https://wellcomecollection.org"
+ }
+}
