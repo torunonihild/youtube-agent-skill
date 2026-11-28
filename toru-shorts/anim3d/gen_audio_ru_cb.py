@@ -5,6 +5,7 @@ gen_audio_ru.py. Run with the Chatterbox venv from toru-shorts/build:
 Writes audio/loch_ru.wav, audio/loch_ru_timings.json, audio/loch_ru_cues.json, audio/loch_ru_mix.wav"""
 import json
 import os
+import subprocess
 import numpy as np
 import soundfile as sf
 import torch
@@ -28,7 +29,8 @@ S = [
 PAUSE = {4: 0.35, 8: 0.5, 9: 0.2}
 # Voice prompt: ref_yeti.wav is the narration isolated (Demucs) from the owner's yeti-dna-short-ru-v4.mp4.
 REF = os.environ.get("CB_REF", "tts_ru/ref_yeti.wav")
-EXAG = float(os.environ.get("CB_EXAG", "0.6")); CFG = float(os.environ.get("CB_CFG", "0.4"))
+EXAG = float(os.environ.get("CB_EXAG", "1.1")); CFG = float(os.environ.get("CB_CFG", "0.25"))
+TEMPO = float(os.environ.get("CB_TEMPO", "1.15"))  # pitch-preserving speed-up (ffmpeg atempo) toward the reference pace
 SEEDS = json.loads(os.environ.get("CB_SEEDS", "{}"))
 
 torch.manual_seed(7); torch.set_num_threads(4)
@@ -37,6 +39,9 @@ parts, T, cur = [], [], 0.0
 for i, (cap, spoken) in enumerate(S):
     torch.manual_seed(int(SEEDS.get(str(i), 100 + i)))  # per-line seeds are picked by the Whisper check
     a = model.generate(spoken, language_id="ru", audio_prompt_path=REF, exaggeration=EXAG, cfg_weight=CFG).squeeze().numpy().astype(np.float32)
+    if TEMPO != 1.0:
+        a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"atempo={TEMPO}", "-f", "f32le", "-"],
+                                         input=a.tobytes(), capture_output=True, check=True).stdout, dtype=np.float32).copy()
     nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - int(0.03 * sr)):nz[-1] + int(0.08 * sr)] if len(nz) else a
     d = len(a) / sr; T.append({"text": cap, "spoken": spoken, "start": round(cur, 3), "end": round(cur + d, 3)})
     p = PAUSE.get(i, 0.22); parts += [a, np.zeros(int(sr * p), dtype=np.float32)]; cur += d + p
