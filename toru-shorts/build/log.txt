@@ -1,0 +1,29 @@
+cy1 ('Annibale Carracci, The Cyclops Polyphemus.jpg', 'Public domain', 'Annibale Carracci')
+cy2 ('Arnold Böcklin - Odysseus und Polyphemus (1896).jpg', 'Public domain', 'Arnold Böcklin')
+cy3 ('Palaeoloxodon falconeri (Sicilian dwarf elephant).jpg', 'CC BY 2.0', 'James St. John')
+un1 ('Gesner Narwhal sea unicorn.jpg', 'Public domain', 'Conrad Gesner')
+Traceback (most recent call last):
+  File "/home/user/youtube-agent-skill/toru-shorts/build/dl.py", line 25, in <module>
+    d=json.loads(get("https://commons.wikimedia.org/w/api.php?"+q))
+                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/youtube-agent-skill/toru-shorts/build/dl.py", line 20, in get
+    raise err
+  File "/home/user/youtube-agent-skill/toru-shorts/build/dl.py", line 18, in get
+    try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA}),timeout=60).read()
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests
