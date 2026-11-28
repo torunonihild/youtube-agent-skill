@@ -1,3 +1,4 @@
 tts/
 *.mp4
 audio/*.wav
+tts_ru/
